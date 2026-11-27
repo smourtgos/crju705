@@ -6,8 +6,8 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.27">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.7.32">
 
   <meta name="author" content="Scott M. Mourtgos">
   <title>CRJU 705 – Logistic Regression: Yes/No Outcomes</title>
@@ -95,7 +95,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-1057dcdd0c631574b29197041191720a.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-46fe9194c7aa732e2eafbd472d3cb092.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -353,8 +353,8 @@ Scott M. Mourtgos
 <p><strong>future hit = intercept + day of year + prior robberies in zone + zone + error</strong></p>
 <p>And the R code:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a></a>robbery_model <span class="ot">&lt;-</span> <span class="fu">glm</span>(future_hit <span class="sc">~</span> day_of_year <span class="sc">+</span> prior_robberies_in_zone <span class="sc">+</span> zone,</span>
-<span id="cb1-2"><a></a>                     <span class="at">data =</span> robberies, <span class="at">family =</span> binomial)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a></a>robbery_model <span class="ot">&lt;-</span> <span class="fu">glm</span>(future_hit <span class="sc">~</span> day_of_year <span class="sc">+</span> prior_robberies_in_zone <span class="sc">+</span> zone,</span>
+<span id="cb1-2"><a></a>                     <span class="at">data =</span> robberies, <span class="at">family =</span> binomial)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <ul>
 <li><code>glm()</code> is <code>lm()</code> with one extra argument. <code>family = binomial</code> is the switch that makes it <strong>logistic</strong>: predict a 0/1 outcome</li>
@@ -503,8 +503,8 @@ Scott M. Mourtgos
 <h2>Toy Data First: 32 Cars</h2>
 <p>32 cars from a 1974 <em>Motor Trend</em> issue, predicting <strong>manual transmission (1) vs.&nbsp;automatic (0)</strong> from horsepower and weight. Small enough to check every number; real CJ data in a few minutes.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a></a>cars_model <span class="ot">&lt;-</span> <span class="fu">glm</span>(am <span class="sc">~</span> hp <span class="sc">+</span> wt, <span class="at">data =</span> mtcars, <span class="at">family =</span> binomial)   <span class="co"># am: 1 = manual, 0 = automatic</span></span>
-<span id="cb2-2"><a></a><span class="fu">summary</span>(cars_model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a></a>cars_model <span class="ot">&lt;-</span> <span class="fu">glm</span>(am <span class="sc">~</span> hp <span class="sc">+</span> wt, <span class="at">data =</span> mtcars, <span class="at">family =</span> binomial)   <span class="co"># am: 1 = manual, 0 = automatic</span></span>
+<span id="cb2-2"><a></a><span class="fu">summary</span>(cars_model)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 
 </section>
@@ -533,7 +533,7 @@ Number of Fisher Scoring iterations: 8</code></pre>
 </div></section><section id="reading-the-output-exponentiate" class="slide level2">
 <h2>Reading the Output: Exponentiate</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a></a><span class="fu">exp</span>(<span class="fu">coef</span>(cars_model)) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a></a><span class="fu">exp</span>(<span class="fu">coef</span>(cars_model)) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="dv">4</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   (Intercept)             hp             wt 
 156145483.5063         1.0369         0.0003 </code></pre>
@@ -548,12 +548,12 @@ Number of Fisher Scoring iterations: 8</code></pre>
 <h2>From Effects to Cases: predict()</h2>
 <p>Odds ratios describe <em>effects</em>. For an actual <em>case</em>, ask for the probability directly:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a></a>two_cars <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">car =</span> <span class="fu">c</span>(<span class="st">"Honda Civic"</span>, <span class="st">"Cadillac Fleetwood"</span>),</span>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a></a>two_cars <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">car =</span> <span class="fu">c</span>(<span class="st">"Honda Civic"</span>, <span class="st">"Cadillac Fleetwood"</span>),</span>
 <span id="cb6-2"><a></a>                   <span class="at">hp  =</span> <span class="fu">c</span>(<span class="dv">52</span>, <span class="dv">205</span>),</span>
 <span id="cb6-3"><a></a>                   <span class="at">wt  =</span> <span class="fu">c</span>(<span class="fl">1.615</span>, <span class="fl">5.250</span>))</span>
 <span id="cb6-4"><a></a></span>
 <span id="cb6-5"><a></a>two_cars <span class="sc">|&gt;</span></span>
-<span id="cb6-6"><a></a>  <span class="fu">mutate</span>(<span class="at">p_manual =</span> <span class="fu">predict</span>(cars_model, <span class="at">newdata =</span> two_cars, <span class="at">type =</span> <span class="st">"response"</span>) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-6"><a></a>  <span class="fu">mutate</span>(<span class="at">p_manual =</span> <span class="fu">predict</span>(cars_model, <span class="at">newdata =</span> two_cars, <span class="at">type =</span> <span class="st">"response"</span>) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="dv">3</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 4
   car                   hp    wt p_manual
@@ -597,7 +597,7 @@ Number of Fisher Scoring iterations: 8</code></pre>
 <h2>The Question</h2>
 <p>What separates Chicago’s <strong>high violence</strong> community areas from the rest?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a></a>areas <span class="sc">|&gt;</span> <span class="fu">count</span>(high_violence)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a></a>areas <span class="sc">|&gt;</span> <span class="fu">count</span>(high_violence)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 2
   high_violence     n
@@ -614,9 +614,9 @@ Number of Fisher Scoring iterations: 8</code></pre>
 <h2>Fit It</h2>
 <p>Two predictors: unemployment and vacant housing, both plausible markers of concentrated disadvantage:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a></a>v_model <span class="ot">&lt;-</span> <span class="fu">glm</span>(high_violence <span class="sc">~</span> unemployment_rate <span class="sc">+</span> pct_vacant,</span>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a></a>v_model <span class="ot">&lt;-</span> <span class="fu">glm</span>(high_violence <span class="sc">~</span> unemployment_rate <span class="sc">+</span> pct_vacant,</span>
 <span id="cb10-2"><a></a>               <span class="at">data =</span> areas, <span class="at">family =</span> binomial)</span>
-<span id="cb10-3"><a></a><span class="fu">summary</span>(v_model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-3"><a></a><span class="fu">summary</span>(v_model)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 
 </section>
@@ -646,12 +646,12 @@ Number of Fisher Scoring iterations: 6</code></pre>
 </div></section><section id="the-coefficients-translated" class="slide level2">
 <h2>The Coefficients, Translated</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a></a><span class="fu">exp</span>(<span class="fu">coef</span>(v_model)) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a></a><span class="fu">exp</span>(<span class="fu">coef</span>(v_model)) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>      (Intercept) unemployment_rate        pct_vacant 
             0.003             1.448             1.330 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a></a><span class="fu">exp</span>(<span class="fu">confint</span>(v_model)) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a></a><span class="fu">exp</span>(<span class="fu">confint</span>(v_model)) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                  2.5 % 97.5 %
 (Intercept)       0.000  0.028
@@ -672,12 +672,12 @@ pct_vacant        1.037  1.838</code></pre>
 <section id="coefficients-into-cases" class="slide level2">
 <h2>Coefficients Into Cases</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a></a>two_areas <span class="ot">&lt;-</span> areas <span class="sc">|&gt;</span></span>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a></a>two_areas <span class="ot">&lt;-</span> areas <span class="sc">|&gt;</span></span>
 <span id="cb16-2"><a></a>  <span class="fu">filter</span>(community <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Forest Glen"</span>, <span class="st">"West Garfield Park"</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb16-3"><a></a>  <span class="fu">select</span>(community, unemployment_rate, pct_vacant)</span>
 <span id="cb16-4"><a></a></span>
 <span id="cb16-5"><a></a>two_areas <span class="sc">|&gt;</span></span>
-<span id="cb16-6"><a></a>  <span class="fu">mutate</span>(<span class="at">p_high_violence =</span> <span class="fu">predict</span>(v_model, <span class="at">newdata =</span> two_areas, <span class="at">type =</span> <span class="st">"response"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb16-6"><a></a>  <span class="fu">mutate</span>(<span class="at">p_high_violence =</span> <span class="fu">predict</span>(v_model, <span class="at">newdata =</span> two_areas, <span class="at">type =</span> <span class="st">"response"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 4
   community          unemployment_rate pct_vacant p_high_violence
@@ -906,7 +906,7 @@ pct_vacant        1.037  1.838</code></pre>
         margin: 0.1,
 
         math: {
-          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js',
           config: 'TeX-AMS_HTML-full',
           tex2jax: {
             inlineMath: [['\\(','\\)']],
@@ -1018,14 +1018,13 @@ pct_vacant        1.037  1.838</code></pre>
           e.clearSelection();
         }
         const getTextToCopy = function(trigger) {
-          const outerScaffold = trigger.parentElement.cloneNode(true);
-          const codeEl = outerScaffold.querySelector('code');
-          for (const childEl of codeEl.children) {
-            if (isCodeAnnotation(childEl)) {
-              childEl.remove();
+            const codeEl = trigger.previousElementSibling.cloneNode(true);
+            for (const childEl of codeEl.children) {
+              if (isCodeAnnotation(childEl)) {
+                childEl.remove();
+              }
             }
-          }
-          return codeEl.innerText;
+            return codeEl.innerText;
         }
         const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
           text: getTextToCopy
