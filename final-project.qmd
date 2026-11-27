@@ -46,7 +46,7 @@ Your submission must include **all** of the following:
 
 **Step 2: Define your research question.** Keep it focused and testable. Examples: *"Are violent crime rates associated with police staffing levels?"* or *"Do education and income predict victimization (or arrests)?"*
 
-**Step 3: Apply statistical tools from class.** Use descriptive statistics, visualizations, and measures of association. You **must** include a linear regression or logistic regression for credit. Your final model is the frequentist fit (`lm()` or `glm()`), reported with its 95% confidence intervals and interpreted in real units. The Bayesian `brm()` fit from Session 10 is not required for the project.
+**Step 3: Apply statistical tools from class.** Use descriptive statistics, visualizations, and measures of association. You **must** include a linear regression or logistic regression for credit, and your final model must have **at least three predictors**. Your final model is the frequentist fit (`lm()` or `glm()`), reported with its 95% confidence intervals and interpreted in real units. The Bayesian `brm()` fit from Session 10 is not required for the project.
 
 **Step 4: Write and submit your report.** Organize clearly: Introduction, Methods, Results, Discussion. Interpret results in plain language.
 
